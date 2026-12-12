@@ -92,7 +92,8 @@ Since I did NOT put in a sleep function, you either need to add one or hardwire 
 #### You Have A few Options for this next Part ####
 You need to attach the output wires of the buck converter to the wires of the red plug (Battery Input to the main Board). This is how i did it.
 - Remove the Battery compartment and locate where the wires with the red plug attach.
-- Solder the output wires of the buck converter to the same points that the current red plug wires are attached to
+- Solder the output wires of the buck converter to the same points that the current red plug wires are attached.
+- and you are done!
  
  
 ![Battery_Bypass.png](https://github.com/demitryk1/SmartHome/blob/main/iFLO/Battery_Bypass.png?raw=true) 
