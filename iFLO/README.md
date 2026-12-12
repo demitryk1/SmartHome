@@ -7,8 +7,7 @@ I got tired of the iFLO miscounting my dispenses and leaving me with bottles sti
 Here is everything that I traced out.  
 ![Pinout.png](https://github.com/demitryk1/SmartHome/blob/main/iFLO/Pinout.png?raw=true) 
 
-### WARNING Batteries only last 2 days ###
-I don't have any sort of sleep built in. I hard wired mine to be plugged in.
+
 
 
 
@@ -25,9 +24,9 @@ I don't have any sort of sleep built in. I hard wired mine to be plugged in.
      -- WIFI LED = Solid when connected, Blinking when not connected  
      -- Battery LED = On when 20% or less  
      -- Bottle LED = On if "remaining dispense" count is 0 or bottle is removed
-
+### WARNING Batteries only last 2 days ### 
+I don't have any sort of sleep built in. I hard wired mine to be plugged in which is detailed below.
     
-
 Webpage Username: iflo       
 Webpage Password: iflo1234    
 
@@ -36,13 +35,14 @@ Here is an image of the dashboard for clarification:
 ![Dashboard.png](https://github.com/demitryk1/SmartHome/blob/main/iFLO/Dashboard.png?raw=true) 
 
 
-### What You Need ###  
+### What You Need For Flashing ###  
 - philps head screwdriver   
 - USB_Serial Converter, I used a SH-U09BL_CP2102N
 - Something conductive to short the boot pin to ground
 - a way to interface to the pins to flash the board, solder some wire or use a helping hands setup.
 - the bin or the yaml file
 
+ 
 ### Instructions - ESP32Home Builder ###
 - Remove the hose from the unit
 - Remove the two screws from the bottom
@@ -58,12 +58,47 @@ Here is an image of the dashboard for clarification:
 - Plug the USB-Serial Converter into the computer
 - Wait about 30 Seconds and remove the boot loader short
 - Install!
-
-
 I've done 2 of these now, I soldered one and i used some helping hands on the other. i found the helping hands to be cleaner.
 
 Helping Hands:
 ![Helping_Hands.png](https://github.com/demitryk1/SmartHome/blob/main/iFLO/Helping_Hands.png?raw=true) 
+  
+  
+  
+### Battery Bypass ###
+Since I did NOT put in a sleep function, you either need to add one or hardwire power to the unit. You just need to supply 1.5 VDC to the red connector. Since I do not use anything on the smaller daughter board, I used the larger DC Jack for this purpose. This is probably the most common size (5.5mm x 2.1mm) found on power supplies. I used a USB charging block with a USBA plug i had lying around with a USBA to DC5.5x2.1mm cable. You can use any power supply as long as the buck converter can handle the input.
+
+### What You Need For Battery Bypass ###
+- DC Power Supply or some way to feed the iFlo power though the lager DC jack on the side.
+- DC to DC step down buck converter... few dollars off amazon. Just need to make sure you can step it down from whatever your power supply voltage is to 1.5VDC
+- Wire
+- Soldering stuff
+- Multimeter or some way of measuring voltage
+- what ever tool is required to adjust your buck converter.. usually a small flat head screw driver 
+
+### Instructions - Battery Bypass ###
+- Remove Batteries
+- Disconnect 5 pin white cable from the main board. This will not be used again or plugged back in. Doing so may damage the main board since you will be feeding power to the output of second unused MX08H
+- Disconnect the red plug from the main board. This comes from the battery compartment.
+- Remove the small daughter board from the housing
+- Solder wire to each terminal of the DC jack as shown in the diagram. There is plenty of solder there you don't need to add any. I just applied some flux and heated it till it engulfed the wire.
+- Attach these two wires to the Input of your buck converter. Some come with screw terminals some require soldering.
+- Attach two more wires to the output of you buck converter.
+- Attach the output wires of your buck converter to your multimeter leads. Keep them isolated from each other.
+- Turn on your multimeter and set to VDC
+- Plug in your power supply to the wall and the iFlo DC jack. Your buck converter should be powered and you wires are live. Since the White cable is unplugged there is nothing feeding power to the main board.
+- Adjust the buck converter until your multimeter reads 1.5 volt DC. This is the same voltage the batteries provide. This is usually done by the turning the screw on the variable resistor (blue square component with the gold screw on top show in the image below). Some do require quite a few turns. 
+- Once the output voltage is set, remove power and detach the multimeter.
+#### You Have A few Options for this next Part ####
+You need to attach the output wires of the buck converter to the wires of the red plug (Battery Input to the main Board). This is how i did it.
+- Remove the Battery compartment and locate where the wires with the red plug attach.
+- Solder the output wires of the buck converter to the same points that the current red plug wires are attached to
+ 
+ 
+![Battery_Bypass.png](https://github.com/demitryk1/SmartHome/blob/main/iFLO/Battery_Bypass.png?raw=true) 
+
+
+
 
 
 
