@@ -66,10 +66,11 @@ Helping Hands:
   
   
 ### Battery Bypass ###
-Since I did NOT put in a sleep function, you either need to add one or hardwire power to the unit. You just need to supply 1.5 VDC to the red connector. Since I do not use anything on the smaller daughter board, I used the larger DC Jack for this purpose. This is probably the most common size (5.5mm x 2.1mm) found on power supplies. I used a USB charging block with a USBA plug i had lying around with a USBA to DC5.5x2.1mm cable. You can use any power supply as long as the buck converter can handle the input.
+Since I did NOT put in a sleep function, you either need to add one or hardwire power to the unit. You just need to supply 1.5 VDC to the red connector. Since I do not use anything on the smaller daughter board, I used the larger DC Jack for this purpose. This is probably the most common size (5.5mm x 2.1mm) found on power supplies. I used a USB charging block with a USB to DC5.5x2.1mm cable. You can use any power supply as long as the buck converter can handle the input.
 
 ### What You Need For Battery Bypass ###
-- DC Power Supply or some way to feed the iFlo power though the lager DC jack on the side.
+- DC Power Supply 1A 5V..like a phone charger block.
+- USB to 5.5x2.1mm cable...few dollars off amazon
 - DC to DC step down buck converter... few dollars off amazon. Just need to make sure you can step it down from whatever your power supply voltage is to 1.5VDC
 - Wire
 - Soldering stuff
@@ -81,18 +82,19 @@ Since I did NOT put in a sleep function, you either need to add one or hardwire 
 - Disconnect 5 pin white cable from the main board. This will not be used again or plugged back in. Doing so may damage the main board since you will be feeding power to the output of second unused MX08H
 - Disconnect the red plug from the main board. This comes from the battery compartment.
 - Remove the small daughter board from the housing
-- Solder wire to each terminal of the DC jack as shown in the diagram. There is plenty of solder there you don't need to add any. I just applied some flux and heated it till it engulfed the wire.
+- Solder about 6 inches of wire to each terminal of the DC jack as shown in the diagram. There is plenty of solder there you don't need to add any. I just applied some flux and heated it till it engulfed the wire.
 - Attach these two wires to the Input of your buck converter. Some come with screw terminals some require soldering.
-- Attach two more wires to the output of you buck converter.
+- Attach two more 6 inch wires to the output of you buck converter.
 - Attach the output wires of your buck converter to your multimeter leads. Keep them isolated from each other.
 - Turn on your multimeter and set to VDC
 - Plug in your power supply to the wall and the iFlo DC jack. Your buck converter should be powered and you wires are live. Since the White cable is unplugged there is nothing feeding power to the main board.
 - Adjust the buck converter until your multimeter reads 1.5 volt DC. This is the same voltage the batteries provide. This is usually done by the turning the screw on the variable resistor (blue square component with the gold screw on top show in the image below). Some do require quite a few turns. 
 - Once the output voltage is set, remove power and detach the multimeter.
 #### You Have A few Options for this next Part ####
-You need to attach the output wires of the buck converter to the wires of the red plug (Battery Input to the main Board). This is how i did it.
+You need to attach the output wires of the buck converter to the wires of the red plug (Battery Input to the main Board). You can add the same connector and plug directly in to the main board or cut and splice the output wires to the wires of the red plug. This is how i did it.
 - Remove the Battery compartment and locate where the wires with the red plug attach.
 - Solder the output wires of the buck converter to the same points that the current red plug wires are attached.
+- Put the iflo unit back together. there is plenty of room for the buck converter and wires on the side opposite of the battery compartment. since it's all plastic, the is no need to worry bout the buck leads shorting against anything.
 - and you are done!
  
  
