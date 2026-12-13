@@ -94,7 +94,7 @@ Since I did NOT put in a sleep function, you either need to add one or hardwire 
 You need to attach the output wires of the buck converter to the wires of the red plug (Battery Input to the main Board). You can add the same connector and plug directly in to the main board or cut and splice the output wires to the wires of the red plug. This is how i did it.
 - Remove the Battery compartment and locate where the wires with the red plug attach.
 - Solder the output wires of the buck converter to the same points that the current red plug wires are attached.
-- Put the iflo unit back together. there is plenty of room for the buck converter and wires on the side opposite of the battery compartment. since it's all plastic, the is no need to worry bout the buck leads shorting against anything.
+- Put the iFlo unit back together. There is plenty of room for the buck converter and wires on the side opposite of the battery compartment. Since it's all plastic, there is no need to worry about the buck leads shorting against anything.
 - and you are done!
  
  
