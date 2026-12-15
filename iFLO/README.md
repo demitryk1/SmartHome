@@ -25,7 +25,7 @@ Here is everything that I traced out.
      -- Battery LED = On when 20% or less  
      -- Bottle LED = On if "remaining dispense" count is 0 or bottle is removed
 ### WARNING Batteries only last 2 days ### 
-I don't have any sort of sleep built in. I hard wired mine to be plugged in which is detailed below. I wanted mine to always be connected.
+I don't have any sort of sleep built in. it constantly stays connected to your network. I hard wired mine to be plugged in which is detailed below in the battery bypass section. I wanted mine to always be connected.
     
 Webpage Username: iflo       
 Webpage Password: iflo1234    
