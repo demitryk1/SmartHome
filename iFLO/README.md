@@ -29,6 +29,7 @@ I don't have any sort of sleep built in. I hard wired mine to be plugged in whic
     
 Webpage Username: iflo       
 Webpage Password: iflo1234    
+(update the yaml to change)
 
 Here is an image of the dashboard for clarification:
 
@@ -54,6 +55,7 @@ Here is an image of the dashboard for clarification:
 - Short the two pads labeled bootloader in the pinout image above (square pad is tied to GPIO 0 - Boot)
 - Download the ESP_Home_Builder_iflo.yaml file
 - Open ESPHome Builder in Home Assistant, create a new device > advanced set up options > import from file, select the downloaded yaml 
+- Modify the secrets to reflect your Wifi Credentials.
 - Save
 - Plug the USB-Serial Converter into the computer
 - Wait about 30 Seconds and remove the boot loader short
